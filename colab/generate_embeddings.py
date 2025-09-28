@@ -1,5 +1,5 @@
 # ---------------- Colab Setup ----------------
-!pip install transformers sentence-transformers datasets scikit-learn nltk --quiet
+
 
 import numpy as np
 import json
