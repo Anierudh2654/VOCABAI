@@ -1,0 +1,28 @@
+# OS Files
+.DS_Store
+Thumbs.db
+
+# VSCode
+.vscode/
+*.code-workspace
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+
+# Backend DB (regenerate; don't track user data)
+backend/interactions.db
+
+# Generated large data files (ignore all JSONs to avoid size limits)
+data/*.json
+extension/word_space_multi_context.json
+backend/*.json
+backend/device_jsons/
+
+# Logs
+*.log
