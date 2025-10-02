@@ -15,7 +15,6 @@ if (!deviceId) {
 const BACKEND_URL = 'http://localhost:5000'; // Change for production (e.g., Heroku URL)
 const CAPTION_POLL_INTERVAL = 5000; // 5s for dynamic subtitle updates
 let captionPollIntervalId = null; // For caption polling only
-let isRefreshing = false; // FIX: Flag to prevent duplicate refresh calls
 
 // OPTIONAL: Load persisted knownWords (uncomment to enable persistence across reloads)
 // const persistedKnown = localStorage.getItem('knownWords');
@@ -104,25 +103,15 @@ function createWordBox() {
   `;
   document.body.appendChild(box);
 
-  // FIX: Use addEventListener for robust event handling (prevents duplicates)
   // Manual refresh button (re-extracts captions without full reload)
-  const refreshBtn = document.getElementById('refresh-btn');
-  refreshBtn.addEventListener('click', async () => {
-    if (isRefreshing) {
-      console.log('[REFRESH] Skipped duplicate refresh (debounced)');
-      return; // Ignore if already refreshing
-    }
-    isRefreshing = true;
+  document.getElementById('refresh-btn').onclick = () => {
     console.log('Manual refresh triggered');
     // Clear wordData so loadWordSpace will re-fetch from backend
     wordData = new Map();
-    try {
-      await loadWordSpace(); // Await here to ensure single execution
+    loadWordSpace().then(() => {
       updateWordBox();
-    } finally {
-      isRefreshing = false; // Reset flag after completion
-    }
-  });
+    });
+  };
 }
 
 // Extract unique words from current captions (return {original, lower} for display/matching)
@@ -252,6 +241,7 @@ async function updateWordBox() {
     if (!isDifficult(obj.lower) && !knownWords.has(obj.lower)) {
       knownWords.add(obj.lower);
       console.log(`[AUTO-INIT] Added easy word "${obj.lower}" to knownWords`);
+      await logInteraction(obj.lower, 'easy');
     }
   }
 
