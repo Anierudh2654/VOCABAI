@@ -12,7 +12,7 @@ if (!deviceId) {
   }
   localStorage.setItem('deviceId', deviceId);
 }
-const BACKEND_URL = 'http://localhost:5000'; // Change for production (e.g., Heroku URL)
+const BACKEND_URL = 'https://vocabai-5t4c.onrender.com'; // Change for production (e.g., Heroku URL)
 const CAPTION_POLL_INTERVAL = 5000; // 5s for dynamic subtitle updates
 let captionPollIntervalId = null; // For caption polling only
 
